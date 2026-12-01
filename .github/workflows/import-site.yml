@@ -1,0 +1,26 @@
+name: Import initial portfolio source
+on:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the verified initial source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -e package.json; then exit 0; fi
+          archive="$RUNNER_TEMP/huangze-site-source-v1.zip"
+          curl -fsSL --retry 3 --output "$archive" https://github.com/tianxingw881-max/huangze-ai-journey/releases/download/v1.0.0/huangze-site-source-v1.zip
+          echo "b43981c385512df068b2bf88761aff72746650827a8d06508751f3ad449357f0  $archive" | sha256sum --check
+          unzip -q "$archive"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit -m "Add portfolio source and island assets"
+          git push origin HEAD:main
