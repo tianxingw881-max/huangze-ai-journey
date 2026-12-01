@@ -1,0 +1,103 @@
+{
+  "name": "荒泽的 AI 学习之路",
+  "role": "个人作品集",
+  "bio": "我是荒泽。我用 AI 做舞台字幕工具和个人形象桌宠，也把古风人像与手绘饮品海报的创作方法整理成了两套 Skill。",
+  "contacts": [],
+  "projects": [
+    {
+      "id": "hichang",
+      "title": "嗨唱 · Mac 版",
+      "category": "舞台字幕工具 · V2.4.3",
+      "description": "我用 AI 做了「嗨唱」，让演出时的歌词能跟着歌手走。台下用 Mac 选歌、定位歌词，台上的投屏会同步突出当前句和下一句。图中是同一首演示曲在控制台和投屏窗口里的样子。",
+      "images": [
+        "hichang-console.png",
+        "hichang-projector.png"
+      ],
+      "url": ""
+    },
+    {
+      "id": "huangze-pet",
+      "title": "荒泽 · 个人形象桌宠",
+      "category": "Mac 桌宠",
+      "description": "我把自己的形象做成了一位穿蓝金长袍的小公子。平时他倚在躺椅上打盹，点一下就探头偷笑。我还为他准备了十段可以点播的小剧场。按下播放，看看他怎样双手奉茶。",
+      "images": [
+        "huangze-tea.webp"
+      ],
+      "video": "huangze-tea.webm",
+      "videoLabel": "荒泽桌宠的奉茶动作",
+      "macDownload": "huangze-mac-arm64.zip",
+      "url": ""
+    },
+    {
+      "id": "ethereal-portrait-poster",
+      "title": "古风人像写真",
+      "category": "图像生成 Skill",
+      "description": "给一个意象，Skill 会安排人物的衣着、动作和光线，让同一系列里的每张写真都有自己的场景。这里选了「古风梦境」里的三张，从金红镜面到冷蓝雨夜。",
+      "example": "用 $ethereal-portrait-poster 生成「雨夜山茶」，竖版，保留中文短标题。",
+      "download": "ethereal-portrait-poster.zip",
+      "images": [
+        "portrait-cover.webp"
+      ],
+      "gallery": [
+        {
+          "src": "portrait-1.webp",
+          "title": "镜中焰"
+        },
+        {
+          "src": "portrait-2.webp",
+          "title": "夜阶静"
+        },
+        {
+          "src": "portrait-3.webp",
+          "title": "青伞夜"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "id": "handdrawn-drink-poster",
+      "title": "手绘饮品海报",
+      "category": "图像生成 Skill",
+      "description": "我把玻璃杯的反光、饮料的分层和纸上的小人放进同一张海报。给出一张饮品照片或一个主题，Skill 会围绕杯子安排手绘小动作，再配上手写品名。",
+      "example": "用 $handdrawn-drink-poster 为「柚子气泡水」做一张竖版海报，让手绘小人坐在柚子皮上。",
+      "download": "handdrawn-drink-poster.zip",
+      "images": [
+        "drink-cover.webp"
+      ],
+      "gallery": [
+        {
+          "src": "drink-1.webp",
+          "title": "青岚"
+        },
+        {
+          "src": "drink-2.webp",
+          "title": "龙舌兰日出"
+        },
+        {
+          "src": "drink-3.webp",
+          "title": "雪球"
+        },
+        {
+          "src": "drink-4.webp",
+          "title": "一口青绿"
+        }
+      ],
+      "url": "",
+      "repository": "https://github.com/tianxingw881-max/handdrawn-drink-poster"
+    }
+  ],
+  "notes": [
+    {
+      "title": "给自己留一个桌面分身",
+      "text": "我把自己的形象做成了一个蓝金长袍的小公子。选来放在作品页里的，是他双手奉茶的那一刻。",
+      "project": "huangze-pet",
+      "link": "看桌宠奉茶"
+    },
+    {
+      "title": "让小人走进一杯饮料",
+      "text": "做「青岚」时，杯子、饮料的颜色和玻璃反光留在画面里，旁边再添几笔山的线条。后来，我把这套画法整理成了可以重复用的 Skill。",
+      "project": "handdrawn-drink-poster",
+      "link": "翻看饮品海报"
+    }
+  ]
+}

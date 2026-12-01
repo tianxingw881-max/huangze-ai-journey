@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@@NAME@@</title>
+    <meta name="description" content="@@BIO@@">
+    <meta property="og:title" content="@@NAME@@">
+    <meta property="og:description" content="@@BIO@@">
+    <link rel="stylesheet" href="./exhibition.css">
+</head>
+<body>
+    <header class="mast">
+        <a class="signature" href="./" aria-label="@@NAME@@，首页">@@NAME@@</a>
+        <nav aria-label="主导航"><a href="#learning">最近在学</a><a href="#bar">在吧台</a><a href="#making">动手做</a><a href="#works">作品</a><a class="island-link" href="./island.html">驾驶小岛</a></nav>
+    </header>
+    <main>
+        <section class="opening" aria-labelledby="now-title">
+            <div class="opening-copy">
+                <h1 id="now-title">最近在琢磨什么</h1>
+                <p class="greeting">好久没见，给你看看我最近在忙什么。</p>
+                <p>我在大冰的小屋苏州分舵园区店工作，也是一名调酒师。我喜欢自己动手做东西。前阵子，我给小屋的现场演唱做了个投歌词的小程序。最近快到圣诞节，又在店门口搭起了木架，打算自己做一棵圣诞树。</p>
+                <p>这个网站是做给家人和朋友看的。以后你想知道我最近在忙什么，就来这儿逛逛。我把做出来的、刚开了个头的，还有我为什么想做这些，都慢慢放上来。</p>
+            </div>
+            <div class="hello-photo"><figure><a href="./journal/hanfu-close.webp"><img src="./journal/hanfu-close.webp" width="1125" height="1500" loading="eager" alt="穿汉服的那天，戴着金色发冠的我。"></a><figcaption>穿汉服的那天，戴着金色发冠的我。</figcaption></figure></div>
+        </section>
+        <section class="journal-section" id="learning" aria-labelledby="learning-title">
+            <div class="journal-heading"><p>最近在学</p><h2 id="learning-title">用 AI 做点自己的东西</h2></div>
+            <div class="journal-body">
+                <article>
+                    <h3>一个能跟着歌手投歌词的小程序</h3>
+                    <p>我在小屋工作，听歌手现场唱歌时有个想法：能不能让歌词跟着演唱，实时投到屏幕上？那时候我写程序还是零基础，刚接触了一点 AI，就想拿这件事试试。</p>
+                    <p>等我真把小程序做出来，最让我兴奋的是：原来我想到一个东西，也有办法自己把它写出来。之前说学 AI 像打开一扇门，大概就是这个意思。我推开门做的第一件让我特别想跟朋友分享的事，就发生在自己每天工作的小屋里。</p>
+                    <figure class="song-print"><a href="./guide.html#hichang"><img loading="lazy" src="./projects/images/hichang-projector.png" width="1440" height="810" alt="嗨唱投屏窗口里，当前歌词和下一句一起高亮"></a>
+                    <figcaption><span>《嗨唱》的投屏画面，使用演示曲</span><a href="./guide.html#hichang">看小程序</a></figcaption></figure>
+                </article>
+                <article>
+                    <h3>把笔记做成网页，把穿汉服的自己做成桌宠</h3>
+                    <p>最近上 AI 课，我接连做了两个小东西。头一天把自己的笔记归纳整理，做成了一个 HTML 网页。第二天换了个好玩的念头：翻出之前的汉服妆造照，用照片里的自己做了个桌宠。以前戴在头上的那顶金色发冠，这回跟我一起进了电脑桌面。</p>
+                    <div class="pet-preview" id="pet-preview">
+                        <button class="pet-stage" type="button" data-clip="./projects/clips/huangze-smile.webm" data-action="探头偷笑" aria-label="逗逗荒泽，看他探头偷笑">
+                            <video muted playsinline preload="none" poster="./projects/images/huangze-tea.webp" width="1280" height="720" aria-hidden="true"></video>
+                            <span>点我，逗我笑</span>
+                        </button>
+                        <div class="pet-actions" aria-label="点播桌宠动作" role="group">
+                            <button type="button" data-clip="./projects/clips/huangze-tea.webm" data-action="奉茶">请喝茶</button>
+                            <button type="button" data-clip="./projects/clips/huangze-greet.webm" data-action="作揖问好">打个招呼</button>
+                            <span class="pet-status" role="status"></span>
+                        </div>
+                        @@PET_DOWNLOAD@@
+                    </div>
+                    <script type="module" src="./pet-preview.js"></script>
+                </article>
+            </div>
+        </section>
+        <section class="journal-section" id="bar" aria-labelledby="bar-title">
+            <div class="journal-heading"><p>在吧台</p><h2 id="bar-title">一杯叫「桃夭」的酒</h2></div>
+            <div class="journal-body">
+                <p>如果你来小屋，想看看我自己设计过什么酒，我想先给你看「桃夭」。它是汉服活动的特调，有蜜桃酒香，杯面上留着红色纹路，边上翘起一小片橙皮。</p>
+                <div class="journal-photos"><figure><a href="./journal/taoyao-counter.webp"><img src="./journal/taoyao-counter.webp" width="1125" height="1500" loading="lazy" alt="吧台上的「桃夭」，橙皮翘在杯沿。"></a><figcaption>吧台上的「桃夭」，橙皮翘在杯沿。</figcaption></figure><figure><a href="./journal/taoyao-poster.webp"><img src="./journal/taoyao-poster.webp" width="1170" height="1150" loading="lazy" alt="当时的汉服活动海报。"></a><figcaption>当时的汉服活动海报。</figcaption></figure></div>
+                <p>朋友看到名字和汉服活动这么搭，可能会好奇我先想到了哪一个。其实顺序很简单：我是先调出一杯自己喜欢的酒，然后觉得这个名字刚好配它。</p>
+                <p>旁边这组照片是我当时的汉服妆造。以后你在这个网站上看到我的小桌宠，就知道它的打扮是从哪儿来的了。</p><div class="journal-photos"><figure><a href="./journal/hanfu-front.webp"><img src="./journal/hanfu-front.webp" width="1086" height="1448" loading="lazy" alt="金冠、蓝袍，当天的正面妆造照。"></a><figcaption>金冠、蓝袍，当天的正面妆造照。</figcaption></figure><figure><a href="./journal/hanfu-side.webp"><img src="./journal/hanfu-side.webp" width="1086" height="1448" loading="lazy" alt="转过身，宽袖和衣上的纹样也能看清。"></a><figcaption>转过身，宽袖和衣上的纹样也能看清。</figcaption></figure></div><details class="photo-album"><summary>再翻四张吧台照片</summary><div class="journal-photos"><figure><a href="./journal/taoyao-studio.webp"><img src="./journal/taoyao-studio.webp" width="1170" height="1322" loading="lazy" alt="「桃夭」的另一张照片。"></a><figcaption>「桃夭」的另一张照片。</figcaption></figure><figure><a href="./journal/bar-blue.webp"><img src="./journal/bar-blue.webp" width="1125" height="1500" loading="lazy" alt="蓝色饮品和杯沿的柑橘片。"></a><figcaption>蓝色饮品和杯沿的柑橘片。</figcaption></figure><figure><a href="./journal/bar-coffee.webp"><img src="./journal/bar-coffee.webp" width="844" height="1500" loading="lazy" alt="一杯拉花咖啡。"></a><figcaption>一杯拉花咖啡。</figcaption></figure><figure><a href="./journal/bar-violet.webp"><img src="./journal/bar-violet.webp" width="1312" height="1199" loading="lazy" alt="紫色饮品，杯中放着一朵花。"></a><figcaption>紫色饮品，杯中放着一朵花。</figcaption></figure></div></details>
+            </div>
+        </section>
+        <section class="journal-section" id="making" aria-labelledby="making-title">
+            <div class="journal-heading"><p>动手做</p><h2 id="making-title">今年，想给小屋做一棵圣诞树</h2></div>
+            <div class="journal-body">
+                <p>快到圣诞节了，我想自己给店门口做一棵树。</p>
+                <p>刚开始，地上只有一排排木条。两只红凳一摆，长木条架上去，卷尺和工具就放在手边。后来把木条一根根搭起来，加上横撑和斜撑，退后一点看，树的轮廓已经出来了。</p>
+                <div class="journal-photos"><figure><a href="./journal/tree-stools.webp"><img src="./journal/tree-stools.webp" width="1400" height="788" loading="lazy" alt="把木条架在两只红凳上。"></a><figcaption>把木条架在两只红凳上。</figcaption></figure><figure><a href="./journal/tree-frame.webp"><img src="./journal/tree-frame.webp" width="1125" height="1500" loading="lazy" alt="加上横撑和斜撑，树形立了起来。"></a><figcaption>加上横撑和斜撑，树形立了起来。</figcaption></figure></div><p>最近这张照片里，木架外面已经裹上了透明薄膜，店门口的灯光落在上面，还能看清里面每一根木条。</p>
+                <div class="journal-photos solo"><figure><a href="./journal/tree-wrapped.webp"><img src="./journal/tree-wrapped.webp" width="844" height="1500" loading="lazy" alt="店门口裹上透明薄膜的木架。"></a><figcaption>店门口裹上透明薄膜的木架。</figcaption></figure></div><p>先把它现在的样子留在这里。等圣诞树做好了，再给你们看。</p><details class="photo-album"><summary>翻看其余五张施工照片</summary><div class="journal-photos"><figure><a href="./journal/tree-timber.webp"><img src="./journal/tree-timber.webp" width="844" height="1500" loading="lazy" alt="摆在地上的长木条和红凳。"></a><figcaption>摆在地上的长木条和红凳。</figcaption></figure><figure><a href="./journal/tree-measuring.webp"><img src="./journal/tree-measuring.webp" width="1400" height="788" loading="lazy" alt="地上摊开的木条和工具。"></a><figcaption>地上摊开的木条和工具。</figcaption></figure><figure><a href="./journal/tree-bracing.webp"><img src="./journal/tree-bracing.webp" width="1125" height="1500" loading="lazy" alt="竖起木架，继续加横撑。"></a><figcaption>竖起木架，继续加横撑。</figcaption></figure><figure><a href="./journal/tree-standing.webp"><img src="./journal/tree-standing.webp" width="844" height="1500" loading="lazy" alt="从侧面看木架的轮廓。"></a><figcaption>从侧面看木架的轮廓。</figcaption></figure><figure><a href="./journal/tree-shop.webp"><img src="./journal/tree-shop.webp" width="844" height="1500" loading="lazy" alt="店门口的木架。"></a><figcaption>店门口的木架。</figcaption></figure></div></details>
+            </div>
+        </section>
+        <section id="works" class="work-section">
+            <div class="section-heading"><h2>我的作品</h2><a href="./guide.html">打开作品手册</a></div>
+            <div class="work-grid">@@EXHIBITS@@</div>
+        </section>
+        <section id="notes" class="notes-section">
+            <div class="section-heading"><h2>创作手记</h2></div>
+            <div class="notes-grid">@@NOTES@@</div>
+        </section>
+        <aside class="island-invite">
+            <img src="./ui/previews/home.webp" loading="lazy" width="132" height="88" alt="树下停着一辆小车">
+            <div><h2>去岛上走走</h2><p>车停在降落点，旁边有我的作品展板。</p></div>
+            <a href="./island.html">开始驾驶</a>
+        </aside>
+    </main>
+@@COMPANION@@
+</body>
+</html>

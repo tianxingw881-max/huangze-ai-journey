@@ -1,0 +1,50 @@
+.site-pet {
+    position: fixed;
+    z-index: 12;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: clamp(80px, 10vw, 148px);
+    aspect-ratio: 286 / 253;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.site-pet img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 3px #341c252b);
+}
+.site-pet-hint {
+    position: absolute;
+    right: 10%;
+    bottom: 100%;
+    border-radius: 12px;
+    padding: 4px 10px;
+    background: #3e302a;
+    color: #fff8eb;
+    font: 500 13px/1.5 "PingFang SC", sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+.site-pet:focus-visible { outline: 2px solid #b16b39; outline-offset: 2px; }
+.site-pet[data-dragging] { cursor: grabbing; }
+.site-pet.hint-below .site-pet-hint { top: 100%; bottom: auto; }
+.site-pet:focus-visible .site-pet-hint,
+.site-pet[data-playing] .site-pet-hint { opacity: 1; }
+@media (hover: hover) {
+    .site-pet:hover .site-pet-hint { opacity: 1; }
+}
+@media (pointer: coarse), (max-width: 600px) {
+    .game ~ .site-pet {
+        bottom: calc(max(20vh, 120px) + env(safe-area-inset-bottom));
+    }
+}

@@ -1,0 +1,35 @@
+/* @import url('./blackFriday.styl') */
+@import url('./fonts.styl')
+@import url('./tweakpane.styl')
+@import url('./general.styl')
+@import url('./modals.styl')
+@import url('./menu.styl')
+@import url('./tabs.styl')
+@import url('./achievements.styl')
+@import url('./options.styl')
+@import url('./circuit.styl')
+@import url('./controls.styl')
+@import url('./circuit-end.styl')
+@import url('./whispers.styl')
+@import url('./interactiveButtons.styl')
+@import url('./notifications.styl')
+@import url('./discord.styl')
+@import url('./tooltips.styl')
+@import url('./behindTheScene.styl')
+@import url('./map.styl')
+.field-guide-link
+    position fixed
+    bottom calc(16px + env(safe-area-inset-bottom))
+    left 50%
+    transform translateX(-50%)
+    z-index 10
+    background #26212dec
+    color #fff0db
+    border 1px solid #cdb3d169
+    border-radius 18px
+    padding 6px 16px
+    font 500 14px/1.5 "PingFang SC", sans-serif
+    text-decoration none
+    white-space nowrap
+.field-guide-link:focus-visible
+    outline 3px solid #ffd986
