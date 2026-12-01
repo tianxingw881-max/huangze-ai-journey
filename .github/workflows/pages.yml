@@ -1,0 +1,43 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --force
+      - run: npm run build
+        env:
+          VITE_COMPRESSED: 1
+          VITE_MUSIC: 1
+          VITE_WHISPERS_COUNT: 30
+          PORTFOLIO_APP_DOWNLOAD_BASE: https://github.com/tianxingw881-max/huangze-ai-journey/releases/download/v1.0.0
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4
