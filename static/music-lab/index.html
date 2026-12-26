@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>荒泽 AI 音乐实验室 · 我在楼下等你</title>
+<meta name="description" content="用荒泽《我在楼下等你》的四条真实分轨，亲手给副歌加乐器，试试语音效果，导出你的混音。">
+<meta name="theme-color" content="#081a21"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css"><script defer src="clips.js"></script><script defer src="core.js"></script><script defer src="lab.js"></script>
+</head><body>
+<header><div class="shell top"><div class="brand"><img src="mark.svg" width="36" height="36" alt="">荒泽 AI 音乐实验室</div>
+<div class="actions"><a href="guide.html" id="guide" target="_blank" rel="noopener" aria-label="17 步图解"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span>分步图解</span></a>
+<button id="share" aria-label="分享实验室"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>分享</span></button>
+<a href="huangze-lab.zip" class="zip" download="荒泽-编曲跟练包.zip"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="desktop">下载</span>跟练包</a></div>
+</div></header>
+<main class="shell">
+<aside>
+<div class="sleeve" aria-hidden="true"><div class="disc"><div></div></div><div class="photo"></div></div>
+<div class="song"><h1>我在楼下等你</h1><div class="artist">荒泽<span></span>华语叙事流行</div>
+<button id="listen" class="listen"><span class="playicon"></span>试听尾声</button>
+</div>
+<blockquote><div>“没事儿，你慢慢来。<br>我在楼下等你。”</div><small>歌曲独白</small></blockquote>
+</aside>
+<div id="bench"><nav aria-label="练习步骤">
+<button data-tab="write">写词</button><button data-tab="arr" class="on" aria-current="page">编曲</button><button data-tab="sing">演唱</button><button data-tab="mix">独白</button></nav>
+<section hidden id="write">
+<h2>从两个画面写起</h2>
+<label for="then">01　搬进来时，她想要什么？</label>
+<input id="then" value="她想要一个特别大的阳台">
+<label for="now">02　搬走时，他手里有什么？</label>
+<input id="now" value="他抱着她的花，不知道放在哪">
+<button class="primary" id="copy1">复制写词提示</button>
+<details id="story"><summary>查看发给 AI 的文字</summary><pre id="ask"></pre></details>
+<div id="line"><label>女声独白　·　原歌示范</label>我要一个特别特别大的阳台</div>
+<label for="lyrics">男声副歌　·　可换成你选的两句</label>
+<textarea id="lyrics" rows="2">我终于有了你喜欢的大阳台
+却不知道该把你的花放在哪</textarea>
+<button class="wide" id="go">下一步，给副歌编曲</button>
+<p class="note">复制后发给你常用的 AI，把选中的两句粘回「男声副歌」。改词会同步到演唱页。</p>
+</section>
+<section id="arr">
+<div class="bar"><h2>给副歌加一层节奏</h2><span class="pill">78 BPM　4/4</span></div>
+<p class="try">先听钢琴，再打开吉他，听听拨弦落在哪一拍。</p>
+<div class="presets"><div class="pair"><button id="only" class="sel">只听钢琴</button><button id="all">完整配器</button></div>
+<div class="bar"><span id="cnt"></span><button id="mute" title="静音试听" aria-label="静音试听" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="audible" d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg></button></div></div>
+<div class="console"><div id="tracks"></div><div class="meter"><span>第 33–34 小节</span><span id="time">0.00 / 6.15 秒</span></div><div class="progress"><div id="progress"></div></div></div>
+<div class="row transport"><button class="play sel" id="start"><span class="playicon"></span>从头放</button><button id="loop" aria-pressed="false" title="循环播放"><svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h14m-4-4 4 4-4 4m4 4v2a4 4 0 0 1-4 4H3m4 4-4-4 4-4"/></svg>循环</button><button id="save">导出伴奏</button></div>
+<div id="tip" role="status">点任意音轨开关，上方显示正在播放的进度。</div>
+<div class="resources">
+<div class="bar"><h3>旋律小样</h3><small>带主旋律　12.26 秒</small></div>
+<div class="row"><button id="heard"><span class="playicon"></span>试听小样</button><a class="action" href="audio/demo.wav" download="旋律小样.wav">下载旋律小样</a></div>
+<details id="how"><summary>用 Codex 给旋律配器</summary><p>下载副歌 MIDI，放进单独的文件夹，在 Codex 打开这个文件夹并发送下方提示。生成的结果保存在你的电脑上。</p><pre id="cmd">读取文件夹里的「副歌.mid」。保持主旋律、78 BPM 和 4/4 拍不变。和弦依次为 A♭maj7、B♭/A♭。
+A 版只用钢琴，B 版加指弹吉他、大提琴、轻鼓和贝斯。两版钢琴音量不变。
+请直接导出两段伴奏、分轨 MIDI 和同起点的 WAV，再给一版带主旋律的音频小样。另存进「我的编曲」，保留原文件。</pre><a class="action" href="chorus.mid" download="副歌.mid">下载副歌 MIDI</a></details>
+<button class="primary" id="arrange">复制编曲指令</button>
+</div></section>
+<section id="sing" hidden>
+<h2>把副歌交给 Suno 唱</h2>
+<p>在 <a target="_blank" rel="noreferrer" href="https://suno.com/create">Suno 创作页</a> 选 Advanced。点 Audio  /  Upload 上传自己的小样，或用 Browse  /  Remix 选已上传的作品，确认 Cover。Voice 可选自己的已授权音色。</p>
+<div class="bar">Lyrics　歌词<button class="minor" id="csing">复制歌词</button></div>
+<textarea aria-label="歌词" id="sly" rows="5"></textarea>
+<div class="bar" style="margin-top:15px">Styles　风格<button class="minor" id="csty">复制风格</button></div>
+<textarea aria-label="风格" id="st" rows="5">Mandarin acoustic pop, intimate male vocal, follow the piano melody. Fingerpicked guitar and cello in the chorus. Leave a piano break for dialogue.</textarea>
+<p>把自动填写的 [Instrumental] 替换为上面的歌词，独白位置用间奏提示。检查用量再点 Create。试听后，在作品右侧点 ···  /  Download，选可用的音频格式并下载。</p>
+<p>示范只写两句。做整首时请补全各段歌词。演唱和间奏可能改变时长，请用耳朵确认。没有相应功能也可以直接用下一页的原歌尾声。</p>
+<button class="primary" id="toMix">下一步，给独白加效果</button></section>
+<section id="mix" hidden>
+<h2>把语音放进歌里</h2><p>选「手机音」，再点「只听女声」比较。换自己的文件时，声音只在本机处理。</p>
+<div id="timebox">
+<div class="bar">成歌　<b id="bn">尾声 · 11.80 秒</b><label class="load">换成歌<input type="file" class="file" id="bfile" accept="audio/*"></label></div>
+<div id="back" style="position:relative;margin:6px 0"></div>
+<div class="bar" style="margin-top:10px">独白　<b id="vn">千问 B 版 · 3.13 秒</b><label class="load">换独白<input id="vfile" type="file" class="file" accept="audio/*"></label></div>
+<div id="lane" style="margin:6px 0"></div>
+<div class="bar"><b id="pos"></b><b id="gap"></b></div>
+<input type="range" min="0" max="5" step=".01" value="1.56" aria-label="女声起点" id="delay">
+<div class="bar"><b>拖动调整女声起点</b><b id="ma">男声 4.69 秒</b></div>
+</div>
+<div class="row" id="fx"><button class="sel" id="raw">原声</button><button id="tel">手机音</button></div>
+<div id="desc" class="small"></div>
+<div class="row"><button id="solo">只听女声</button><button id="hearall">合听</button></div>
+<button class="primary" id="bounce" style="margin-top:0">导出混音 WAV</button>
+<div id="tips" role="status">拖到 0.56 秒，给男声留出一秒再回答。</div>
+<details><summary>换自己的素材、调整音量</summary><p>请使用自己有权使用的音频。上方「换成歌」选择下载的歌曲，下方「换独白」选单独的说话声。标记男声回答的时间，再拖动女声起点。时间均相对导入的文件开头。前导静音也计入时长。建议用短片段练习。</p>
+<label for="male">男声从第几秒回答</label><input type="number" min="0" step=".01" id="male" value="4.69"><button class="wide" id="align">自动留一秒</button>
+<label>女声电平 <input type="range" min="0" max="150" value="77" aria-label="女声电平" id="vol"></label>
+<button id="reset">恢复原素材</button><p>点「合听」检查有没有抢词，导出 WAV。内置手机音使用原工程的频段限制、压缩及触音。自己导入时使用 455 Hz 高通、3670 Hz 低通和压缩的简化效果。只处理说话声。</p></details>
+<details><summary>查看千问独白的音色提示</summary><pre id="tts">没事儿，你慢慢来。我在楼下等你。
+
+只说不唱，无音乐。一位来自广东的年轻女士，声音秀气轻巧，普通话带微弱的广东口音。语速适中，语气亲切，平常日子里说家常话的感觉。</pre><button id="ctts">复制独白和语气提示</button><p>原声为 Qwen3-TTS 合成的 B 版。也可用自己的手机录一句话，剪掉头尾空白后导入。</p></details>
+</section>
+</div></main>
+<footer class="shell"><div class="footrow"><span>荒泽 AI 音乐实验室</span><a href="guide.html" target="_blank" rel="noopener">17 步图解</a><a href="prompts.txt" download="编曲提示词.txt">提示词文本</a><a href="huangze-lab.zip" download="荒泽-编曲跟练包.zip">电脑跟练包 · 18.1 MB</a></div>
+<details><summary>手机上怎么下载跟练包？</summary>在浏览器中打开本页，点「跟练包」。如果应用内没有弹出下载提示，复制网址后粘贴到 Safari 或 Chrome 里打开。电脑上解压后双击「开始跟练.html」，可以离线练习。压缩包里的音频保留了原始 WAV 格式。网页里修改的内容仅保留在当前页面，离开前请先导出。</details>
+<details><summary>曲目与采样署名</summary>我在楼下等你 · 荒泽。含 Suno 演唱及 Qwen3-TTS 独白。钢琴采用 Alexander Holm 的 Salamander Grand Piano V3，来自 <a href="https://github.com/tambien/Piano">tambien/Piano</a>。吉他、长笛、贝斯及大提琴使用 <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky/tonejs-instruments</a>（Iowa、VSCO、Karoryfer、flcellogrl）。采样经剪切、移调、包络、编排与混音，采样许可 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。</details></footer>
+<dialog id="qr"><div class="bar"><strong>分享实验室</strong><button id="close" aria-label="关闭">×</button></div>
+<img src="qr.png" alt="荒泽 AI 音乐实验室二维码" width="222" height="222"><p>手机扫码，直接打开编曲台</p>
+<div class="row"><button id="url">复制网址</button><a class="action" href="qr.png" download="荒泽AI音乐实验室.png">保存二维码</a></div>
+</dialog><div id="notice" role="status" hidden></div>
+</body></html>
